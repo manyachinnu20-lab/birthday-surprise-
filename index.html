@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Pumpkin 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #E6E6FA;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    max-width: 400px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#noBtn {
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+.teddy {
+    position: fixed;
+    bottom: -300px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 100px;
+    animation: jump 2s forwards;
+}
+
+@keyframes jump {
+    0% { bottom: -300px; }
+    100% { bottom: 200px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="step1">
+    <h2>Knock Knock 👀</h2>
+    <button onclick="nextStep(2)">Continue</button>
+</div>
+
+<div class="container hidden" id="step2">
+    <h2>Who's there?</h2>
+    <button onclick="nextStep(3)">Click</button>
+</div>
+
+<div class="container hidden" id="step3">
+    <h2>Birthday boy 🎉</h2>
+    <button onclick="nextStep(4)">Next</button>
+</div>
+
+<div class="container hidden" id="step4">
+    <h2>Birthday boy who?</h2>
+    <button onclick="nextStep(5)">Tell me</button>
+</div>
+
+<div class="container hidden" id="step5">
+    <h2>Madesh 😎🎂</h2>
+    <p>Do you wish to open this?</p>
+    <button onclick="showMessage()">Yes</button>
+    <button id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+<div class="container hidden" id="finalMessage">
+    <h2>🎉 HAPPY BIRTHDAY 🎉</h2>
+    <p>
+    As you grow older, you are becoming more strict 😤  
+    I don’t want that version. I want a friend with whom I can share my future boy stories, gossip, and stupid things 😂  
+    <br><br>
+    Thank you for everything. I really appreciate your efforts 💜  
+    Please reduce your lectures and be more funny like Best of Luck Nikki’s dad & Geek Girl’s dad 😌  
+    <br><br>
+    As you grow old you must involve yourself in some fun activity and not into taking tension and don’t increase BP okay 😡  
+    I know whatever i say you are not gonna follow any of this but it is good for your health 😌  
+    <br><br>
+    Send cake and treat 😋🍰  
+    Send me to Vietnam, hehehehe.
+    East or West you are the best ❤️  
+    <br><br>
+    Lots of love 💜
+    </p>
+
+    <button onclick="showTeddy()">Once done reading click here 🧸</button>
+</div>
+
+<div id="teddy" class="hidden teddy">🧸👋</div>
+
+<script>
+function nextStep(step) {
+    document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('step' + step).classList.remove('hidden');
+}
+
+function moveNo() {
+    let btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * 300 + "px";
+    btn.style.left = Math.random() * 300 + "px";
+}
+
+function showMessage() {
+    alert("BOO! 😈 (just kidding 😂)");
+    document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('finalMessage').classList.remove('hidden');
+}
+
+function showTeddy() {
+    document.getElementById('teddy').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
